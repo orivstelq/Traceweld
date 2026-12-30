@@ -1,0 +1,440 @@
+.evLab {
+  --line: var(--tw-color-line);
+  --muted: var(--tw-color-secondary);
+  --blue: var(--tw-color-link);
+  --tint: var(--tw-color-selection);
+  --bg: var(--tw-color-surface);
+  max-width: 1490px;
+  margin: auto;
+  padding: 0 clamp(12px, 4vw, 64px) 40px;
+}
+.evLab
+  :is(
+    header,
+    header strong,
+    .evControls,
+    .evIntro,
+    .evSummary,
+    .evRow,
+    h2,
+    .evLegend,
+    .evTabs,
+    .evRefs,
+    .evMeasure,
+    .evEpisode
+  ) {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.evLab header {
+  height: 58px;
+  border-bottom: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+.evLab header strong {
+  font-size: 18px;
+  color: var(--tw-color-text);
+  letter-spacing: -0.6px;
+  gap: 7px;
+}
+.evLab header svg {
+  color: var(--blue);
+}
+.evLab header span:last-child {
+  margin-left: auto;
+}
+.evControls {
+  padding-top: 18px;
+  flex-wrap: wrap;
+}
+.evControls label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.evLab select {
+  background: var(--bg);
+  padding: 6px 10px;
+  color: var(--tw-color-text);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  border-radius: 6px;
+}
+.evControls a {
+  margin-left: auto;
+}
+.evIntro {
+  padding: 24px 0 18px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.evKicker,
+.evLab footer,
+.evLab code,
+.evRefs button {
+  font: 12px var(--tw-font-family-mono);
+  overflow-wrap: anywhere;
+}
+.evKicker {
+  color: var(--blue);
+  letter-spacing: 1px;
+}
+.evLab h1 {
+  margin: 6px 0;
+  font-size: clamp(23px, 2.4vw, 31px);
+}
+.evLab p {
+  margin: 5px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.evSummary {
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+.evSummary span,
+.evFind button span:last-child {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+.evSummary span + span {
+  border-left: 1px solid var(--line);
+  padding-left: 12px;
+}
+.evGood {
+  color: var(--tw-color-success);
+}
+.evWarn {
+  color: var(--tw-color-warning);
+}
+.evLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(332px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+.evPanel {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  min-width: 0;
+  overflow: hidden;
+}
+.evRow,
+.evMeasure {
+  justify-content: space-between;
+}
+.evPanel > .evRow {
+  padding: 13px 18px;
+  border-bottom: 1px solid var(--line);
+  min-height: 52px;
+}
+.evLab h2 {
+  font-size: 15px;
+  margin: 0;
+  gap: 7px;
+}
+.evLab h2 svg {
+  width: 17px;
+  height: 17px;
+  color: var(--muted);
+}
+.evLab small,
+.evLegend,
+.evScale,
+.evEpisode span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.evPlot {
+  padding: 14px 20px 4px;
+}
+.evPlot strong {
+  font-size: 13px;
+}
+.evChart {
+  height: 122px;
+  border-bottom: 1px solid;
+  position: relative;
+  margin: 8px 0;
+  background: repeating-linear-gradient(
+    0deg,
+    var(--tw-color-hairline) 0 1px,
+    transparent 1px 25%
+  );
+}
+.evBefore,
+.evRange {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: var(--tw-color-quiet);
+}
+.evBefore {
+  padding: 7px;
+  border-right: 1px dashed var(--tw-color-boundary);
+  color: var(--muted);
+  font-size: 11px;
+}
+.evRange {
+  background: var(--tint);
+}
+.evPoint {
+  position: absolute;
+  bottom: 0;
+  width: 4%;
+  border-radius: 3px 3px 0 0;
+  background: var(--tw-chart-series);
+}
+.evPoint.slow {
+  background: var(--tw-color-warning);
+}
+.evPoint[aria-pressed="true"] {
+  outline: 2px solid var(--tw-color-text);
+  outline-offset: 2px;
+}
+.evPoint b {
+  position: absolute;
+  bottom: calc(100% + 3px);
+  font-size: 11px;
+  font-weight: 500;
+}
+.evScale {
+  display: flex;
+  justify-content: space-between;
+}
+.evLegend {
+  padding: 6px 18px 15px;
+  gap: 6px;
+}
+.evLegend i {
+  height: 9px;
+  width: 9px;
+  background: var(--tw-chart-series);
+  border-radius: 2px;
+}
+.evLegend i + i {
+  margin-left: 10px;
+  background: var(--tw-color-warning);
+}
+.evLegend i:last-of-type {
+  background: var(--tint);
+}
+.evEpisode,
+.evFind > button {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  border-top: 1px solid var(--line);
+  padding: 11px 18px;
+  font-size: 13px;
+}
+.evEpisode {
+  flex-wrap: wrap;
+}
+.evFind > button {
+  padding: 15px 18px;
+  border-left: 3px solid transparent;
+}
+.evFind > button[aria-pressed="true"] {
+  background: var(--tint);
+  border-left-color: var(--blue);
+}
+.evFind > button small {
+  display: block;
+  margin-top: 4px;
+}
+.evFind button span:last-child {
+  font-size: 12px;
+  color: var(--blue);
+}
+.evExplain {
+  padding: 16px 18px;
+  font-size: 13px;
+}
+.evExplain p {
+  margin: 6px 0 12px;
+}
+.evExplain code {
+  display: block;
+  margin-top: 4px;
+  color: var(--blue);
+}
+.evRefs {
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.evRefs button {
+  padding: 5px 7px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--blue);
+}
+.evTabs {
+  margin: 13px 0;
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.evTabs button {
+  font-weight: 500;
+  font-size: 13px;
+  padding: 10px 2px;
+  border-bottom: 2px solid transparent;
+}
+.evTabs button[aria-pressed="true"] {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+.evList {
+  position: relative;
+  overflow: auto;
+  max-height: 455px;
+}
+.evCols {
+  display: grid;
+  width: 100%;
+  grid-template-columns: 12% 32% 24% 11% 17%;
+  text-align: left;
+  gap: 1%;
+  padding: 9px 18px;
+  align-items: center;
+  font-size: 13px;
+  border-bottom: 1px solid var(--tw-color-hairline);
+  overflow-wrap: anywhere;
+}
+.evList > div {
+  position: sticky;
+  top: 0;
+  background: var(--tw-color-quiet);
+  font-size: 12px;
+  color: var(--muted);
+}
+.evList button[aria-pressed="true"] {
+  background: var(--tint);
+}
+.evLab button:hover {
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+.evBar {
+  background: linear-gradient(
+      to right,
+      color-mix(in srgb, var(--blue) 21%, transparent),
+      color-mix(in srgb, var(--blue) 12%, transparent)
+    )
+    no-repeat;
+  padding: 3px 6px;
+  border-radius: 3px;
+}
+.evLab dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 5px;
+}
+.evLab dt {
+  color: var(--muted);
+}
+.evLab dd {
+  margin: 0;
+  text-align: right;
+}
+.evMeasure {
+  margin: 3px 0;
+}
+.evLab h3 {
+  margin: 16px 0 6px;
+  font-size: 14px;
+}
+.evLab details {
+  margin-top: 14px;
+}
+.evLab summary {
+  cursor: pointer;
+  color: var(--blue);
+}
+.evLab pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+.evLab footer {
+  margin-top: 20px;
+  color: var(--muted);
+}
+@media (max-width: 970px) {
+  .evLayout {
+    grid-template-columns: 1fr;
+  }
+  .evControls label {
+    display: grid;
+  }
+  .evControls {
+    align-items: end;
+  }
+}
+@media (max-width: 620px) {
+  .evControls label {
+    width: 100%;
+    gap: 3px;
+  }
+  .evLab header span:first-of-type {
+    display: none;
+  }
+  .evLab .evSummary,
+  .evLab .evLegend,
+  .evLab .evTabs {
+    gap: 5px;
+    font-size: 11px;
+    flex-wrap: wrap;
+  }
+  .evSummary span + span {
+    padding-left: 5px;
+  }
+  .evPlot {
+    padding: 12px;
+  }
+  .evPoint b {
+    font-size: 9px;
+  }
+  .evPlot .evRow {
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  .evCols {
+    font-size: 11px;
+    grid-template-columns: 17% 35% 26% 18%;
+    padding: 8px;
+  }
+  .evCols > :nth-child(4) {
+    display: none;
+  }
+  .evCols code {
+    font-size: 10px;
+  }
+  .evEpisode {
+    gap: 4px;
+  }
+  .evLab h2 {
+    font-size: 14px;
+  }
+  .evPanel > .evRow {
+    padding: 10px;
+    flex-wrap: wrap;
+  }
+  .evTabs button {
+    font-size: 12px;
+  }
+  .evLab .evLegend {
+    padding-inline: 9px;
+  }
+  .evLegend i + i {
+    margin-left: 2px;
+  }
+}

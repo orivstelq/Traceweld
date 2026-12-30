@@ -1,0 +1,247 @@
+.seg {
+  gap: 2px;
+  background: var(--tw-color-group);
+  flex-wrap: wrap;
+}
+.seg button {
+  min-height: 32px;
+}
+.seg button[aria-pressed="true"] {
+  color: var(--tw-color-link);
+  background: var(--tw-color-surface);
+  box-shadow: 0 0 0 1px var(--tw-color-strong);
+}
+.map-tools {
+  padding: 12px var(--tw-size-panel);
+}
+.map-tools input {
+  flex: 0 1 255px;
+}
+.map-tools .link:last-child {
+  margin-left: auto;
+}
+.graph {
+  background: var(--tw-color-quiet);
+  border-block: 1px solid var(--tw-color-hairline);
+}
+.graphnode {
+  gap: 5px;
+}
+.graphnode b {
+  font-size: var(--tw-font-size-panel);
+}
+.graphnode span {
+  font: var(--tw-font-size-caption)/1.4 var(--tw-font-family-sans);
+}
+.graphnode span strong {
+  font-size: var(--tw-font-size-subheading);
+  letter-spacing: -0.01em;
+}
+.graphnode em {
+  font-style: normal;
+  float: right;
+  margin-top: 4px;
+}
+.graphnode i {
+  font-style: normal;
+}
+.graphnode[data-matched="false"] :is(b, strong, span, small) {
+  color: var(--tw-color-secondary);
+}
+.react-flow__node:has([data-matched="false"]) {
+  border-style: dashed !important;
+}
+.graph .react-flow__node:focus-visible {
+  outline: 3px solid var(--tw-focus-ring);
+  outline-offset: 5px;
+}
+.graph .react-flow__controls {
+  border-radius: var(--tw-radius-control);
+  border: 1px solid var(--tw-color-line);
+  box-shadow: var(--tw-shadow-float);
+  overflow: hidden;
+}
+.graph .react-flow__controls button {
+  min-height: var(--tw-size-control);
+  width: var(--tw-size-control);
+  border-color: var(--tw-color-line);
+}
+.graph .react-flow__controls button:hover {
+  background: var(--tw-color-selection);
+}
+.graph-controls {
+  box-shadow: var(--tw-shadow-float);
+}
+.topolist summary b {
+  margin-right: 12px;
+}
+.topolist details[open] {
+  background: var(--tw-color-quiet);
+}
+.topolist .option {
+  padding-inline: 0;
+}
+.topolist .option:hover {
+  color: var(--tw-color-link);
+}
+.water-tools {
+  margin-block: var(--tw-space-16);
+  font-size: var(--tw-font-size-secondary);
+}
+.waterfall {
+  container-type: inline-size;
+  max-height: 52dvh;
+  scroll-padding-top: 44px;
+}
+
+.water,
+.time-ruler {
+  display: grid;
+  grid-template-columns: var(--tw-size-waterfall-label) minmax(0, 1fr) var(
+      --tw-size-waterfall-duration
+    );
+  gap: var(--tw-space-8);
+  align-items: center;
+  padding: 10px var(--tw-space-8);
+  font-size: var(--tw-font-size-secondary);
+}
+.time-ruler {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--tw-color-surface);
+  color: var(--tw-color-secondary);
+}
+.time-ruler > div {
+  grid-column: 2;
+  display: flex;
+  gap: 4px;
+  justify-content: space-between;
+  font-size: var(--tw-font-size-caption);
+}
+.water[aria-pressed="true"],
+.span-table tr[data-selected] td,
+.loghead[aria-expanded="true"] {
+  background: var(--tw-color-selection);
+}
+.water > span {
+  position: sticky;
+  left: 0;
+  z-index: 1;
+  background: inherit;
+  overflow-wrap: anywhere;
+}
+.water:not([aria-pressed="true"]):not(:hover) {
+  background: var(--tw-color-surface);
+}
+.water code {
+  font-size: var(--tw-font-size-code);
+}
+.water > div {
+  height: 10px;
+}
+.water .critical {
+  background: var(--tw-chart-series);
+}
+.span-detail {
+  border-top: 1px solid var(--tw-color-line);
+}
+.span-table :is(td, th):nth-child(5) {
+  text-align: right;
+  white-space: nowrap;
+}
+.span-table :is(th, td) {
+  padding-inline: 12px;
+}
+.span-table .link {
+  font-size: var(--tw-font-size-secondary);
+}
+.logstream {
+  background: var(--tw-color-surface);
+  scrollbar-gutter: stable;
+}
+.loghead {
+  min-height: var(--tw-size-row);
+  padding: 10px 16px;
+  font: var(--tw-font-size-code)/1.5 var(--tw-font-family-mono);
+  letter-spacing: normal;
+}
+.loghead b {
+  font-weight: 500;
+}
+.loghead code {
+  color: var(--tw-color-text);
+}
+.loghead mark {
+  background: var(--tw-color-warning);
+  color: var(--tw-color-surface);
+}
+.logstream[data-wrap="false"] .loghead code {
+  white-space: pre;
+  overflow: auto;
+}
+.logrow .link[aria-pressed="true"] {
+  font-weight: 600;
+  text-decoration: underline;
+}
+.logstream article > .pad {
+  background: var(--tw-color-quiet);
+}
+@media (max-width: 680px), (pointer: coarse) {
+  .seg button,
+  .map-tools .link,
+  .resetzoom {
+    min-height: 44px;
+  }
+}
+@media (max-width: 680px) {
+  .map-tools input {
+    flex: 1 0 100%;
+  }
+  .map-tools .link:last-child {
+    margin: 0;
+  }
+
+  .water,
+  .time-ruler {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .water > span {
+    max-width: 55cqi;
+  }
+  .water > code {
+    position: sticky;
+    right: 0;
+    background: inherit;
+  }
+  .time-ruler > div {
+    grid-column: 1/-1;
+  }
+  .water > div {
+    grid-column: 1/-1;
+  }
+  .water span {
+    overflow: visible;
+  }
+  .loghead {
+    padding: 12px;
+  }
+  .span-mobile .record {
+    padding: 6px;
+  }
+  .span-mobile .listline {
+    padding: 10px;
+  }
+}
+@media (max-width: 370px) {
+  .logrow {
+    grid-template-columns: minmax(0, 1fr) 44px;
+  }
+  .loghead {
+    gap: 6px;
+    font-size: 0.75rem;
+  }
+  .loghead b:last-of-type {
+    grid-column: 1/-1;
+  }
+}

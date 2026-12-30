@@ -1,0 +1,247 @@
+.overview-summary {
+  display: flex;
+  gap: var(--tw-space-12);
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.pulsebar {
+  flex: auto;
+  justify-content: flex-start;
+  background: none;
+  padding: 0;
+  border: none;
+  font-size: var(--tw-font-size-secondary);
+}
+.pulsebar.alertbar {
+  flex-basis: 100%;
+  padding: var(--tw-space-16);
+  border-left: 3px solid var(--tw-color-critical);
+  background: var(--tw-color-surface);
+}
+.pulsebar .link svg {
+  color: inherit;
+}
+.overview-summary .window-note {
+  margin-left: auto;
+}
+.window-note[open] {
+  width: 100%;
+}
+.kpis button,
+.kpis.sparse button {
+  padding: var(--tw-space-12) var(--tw-size-panel);
+  gap: var(--tw-space-4);
+  justify-content: flex-start;
+  min-height: 96px;
+}
+.kpis button strong {
+  font-size: var(--tw-font-size-metric);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: var(--tw-letter-spacing-title);
+}
+.kpis button > div {
+  font-size: var(--tw-font-size-secondary);
+}
+.kpis em {
+  font-size: var(--tw-font-size-secondary);
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+.kpis .healthticks,
+.kpis .spark {
+  height: 18px;
+}
+.kpis.sparse .healthticks {
+  display: none;
+}
+.kpis button p {
+  font-weight: 400;
+}
+.dashboardgrid .panel:has(table) {
+  container-type: inline-size;
+}
+.dashboardgrid table :is(td, th):nth-child(n + 3) {
+  text-align: right;
+}
+@container (max-width:475px) {
+  .dashboardgrid table :is(td, th) {
+    padding-inline: 6px;
+    font-size: var(--tw-font-size-caption);
+  }
+  .dashboardgrid table td button svg {
+    display: none;
+  }
+}
+.dashboardgrid .listline {
+  padding: var(--tw-space-12) var(--tw-size-panel);
+  gap: var(--tw-space-4);
+}
+.dashboardgrid .listline b {
+  font-weight: 500;
+}
+@media (min-width: 1051px) {
+  .dashboardgrid {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: var(--tw-space-24);
+  }
+  .dashboardgrid .panel:has(table) td {
+    height: 56px;
+  }
+}
+@media (min-width: 1650px) {
+  .dashboardgrid .wide:has(.overview-plot) {
+    grid-column: auto;
+  }
+  .dashboardgrid .overview-plot .chart {
+    height: 218px;
+  }
+}
+@media (max-width: 820px) {
+  .kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kpis button:nth-child(odd) {
+    border-left: none;
+  }
+  .kpis button:nth-child(n + 3) {
+    border-top: 1px solid var(--tw-color-line);
+  }
+}
+@media (max-width: 680px) {
+  .overview-summary {
+    gap: var(--tw-space-6);
+  }
+  .overview-summary .window-note {
+    margin: 0;
+  }
+  .pulsebar {
+    justify-content: space-between;
+  }
+  .pulsebar .row {
+    flex-wrap: nowrap;
+  }
+  .pulsebar svg {
+    width: 15px;
+  }
+  .pulsebar .link svg {
+    display: none;
+  }
+  .kpis button,
+  .kpis.sparse button {
+    padding: 12px;
+  }
+  .kpis button strong {
+    font-size: clamp(1.375rem, 6.6vw, 1.625rem);
+  }
+  .kpis button > div {
+    font-size: var(--tw-font-size-caption);
+    gap: 6px;
+  }
+  .kpis button em {
+    font-size: var(--tw-font-size-caption);
+  }
+  .dashboardgrid.compact .panel:has(table) td button {
+    min-height: 40px;
+  }
+  .dashboardgrid table td button {
+    font-size: var(--tw-font-size-caption);
+  }
+}
+@media (max-width: 375px) {
+  .kpis button > div svg {
+    display: none;
+  }
+  .kpis button strong em {
+    white-space: normal;
+  }
+}
+.overview-summary {
+  font-size: var(--tw-font-size-secondary);
+  align-items: center;
+}
+.overview-summary .connection {
+  margin: 0;
+}
+.overview-summary .pulsebar {
+  flex: 0 1 auto;
+}
+.overview-summary .alertbar {
+  flex-basis: 100%;
+}
+@media (max-width: 680px) {
+  .overview-summary {
+    font-size: var(--tw-font-size-caption);
+    gap: 2px 10px;
+  }
+  .overview-summary .connection {
+    width: auto;
+    flex: auto;
+  }
+  .overview-summary .connection button {
+    font-size: 0;
+    min-width: 32px;
+    min-height: 32px;
+  }
+  .overview-summary .connection button:after {
+    content: "↻";
+    font-size: 1rem;
+  }
+  .overview-summary .pulsebar {
+    width: 100%;
+    min-height: 32px;
+    font-size: inherit;
+  }
+  .overview-summary .window-note summary {
+    font-size: var(--tw-font-size-caption);
+    padding-block: 4px;
+  }
+  .overview-summary .window-note {
+    width: 100%;
+  }
+  main:has(.overview-summary) > .title {
+    margin: 0;
+    gap: 0;
+  }
+  main:has(.overview-summary) > .title > div:first-child {
+    width: auto;
+    flex: none;
+  }
+  main:has(.overview-summary) > .title > .row {
+    flex: 1 1 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+.ev-timing {
+  border-bottom: 1px solid var(--tw-color-line);
+  padding-bottom: 12px;
+}
+.ev-timing details {
+  display: flex;
+  flex-direction: column;
+}
+
+.ev-axis {
+  position: relative;
+  background: var(--tw-color-group);
+  height: 7px;
+}
+.ev-axis i {
+  display: block;
+  height: 100%;
+  background: var(--tw-chart-series);
+}
+.ev-timing details:first-of-type i {
+  background: var(--tw-color-detail);
+}
+.ev-timing .ev-axis {
+  display: block;
+  margin-top: 6px;
+}
+.ev-timing summary {
+  padding-bottom: 0;
+}

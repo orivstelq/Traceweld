@@ -1,0 +1,36 @@
+Traceweld 0.1.1
+Copyright 2026 Sidharth Bajoji
+
+Apache License, Version 2.0 applies to Traceweld's own contributions to the
+software, documentation, build inputs, synthetic generator and seven embedded
+ranking coefficients. It covers only Traceweld's contributions in mixed files.
+The original license text is in LICENSE.
+
+The Traceweld name, symbol and icon artwork are separate. The unmodified
+approved icons may accompany the official application, repository, documentation
+and downloads. Trademark rights are reserved. No endorsement or separate brand
+kit permission is granted.
+
+Third-party components retain their terms. Preserve the complete notices/
+directory in both archives. The browser distribution includes bundled and
+minified code and generated styles. References below are relative to notices/.
+
+* Next.js 16.5.3 (MIT), next/license.md. Its compiled process 0.11.10,
+  path-to-regexp 6.3.0,
+  React, React DOM, React Server DOM Webpack, scheduler and Webpack 5.98.0 components
+  have separate MIT texts under next/dist/compiled/<component>/LICENSE.
+  Next bundles its own React build (19.3.0-canary-89d7b2b4-20261123).
+* React and React DOM 19.3.1 and scheduler 0.28.0 (MIT), react/LICENSE,
+  react-dom/LICENSE and scheduler/LICENSE.
+* Browser polyfills (MIT) include core-js 3.38.1, whatwg-fetch 3.0.0 and
+  object-assign 4.1.1. Their respective texts are in core-js/LICENSE,
+  whatwg-fetch/LICENSE and object-assign/LICENSE.
+* SWC contributors, @swc/helpers 0.5.24 (Apache-2.0), @swc/helpers/LICENSE.
+  Helper code is transformed as part of the compiled browser bundles.
+* Lucide React 1.94.0 including Feather artwork (ISC and MIT),
+  lucide-react/LICENSE.
+* Tailwind CSS 4.3.5 (MIT), tailwindcss/LICENSE.
+
+Interpreter, Python packages, Node toolchain, dependency trees and font files
+are installed separately or supplied by the system. Their appearance in a lock
+file does not license them under Traceweld's terms.

@@ -1,4 +1,4 @@
-Traceweld 0.1.1
+Traceweld 0.2.0
 Copyright 2026 Sidharth Bajoji
 
 Apache License, Version 2.0 applies to Traceweld's own contributions to the
@@ -29,6 +29,7 @@ minified code and generated styles. References below are relative to notices/.
   Helper code is transformed as part of the compiled browser bundles.
 * Lucide React 1.94.0 including Feather artwork (ISC and MIT),
   lucide-react/LICENSE.
+* Zod 4.6.7 (MIT), zod/LICENSE.
 * Tailwind CSS 4.3.5 (MIT), tailwindcss/LICENSE.
 
 Interpreter, Python packages, Node toolchain, dependency trees and font files

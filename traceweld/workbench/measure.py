@@ -271,7 +271,9 @@ def segment(a: Analysis, c: Capture, collapse: bool = False) -> None:
             if len(hit) < 2 or last + 2 >= len(path):
                 a.issue("EPISODE_BOUNDARY_UNCERTAIN", hit[0])
             prev = path[first - 1].task if first else path[0].baseline[-1]
-            multiple = [d for d in (path[i] for i in burst) if sum(v >= 150 for v in d.excess.values()) > 1]
+            multiple = [
+                d for d in (path[i] for i in burst) if sum(v >= 150 for v in d.excess.values()) > 1
+            ]
             a.episodes.append(
                 Episode(
                     key=opaque(op, hit),

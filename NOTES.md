@@ -1,4 +1,24 @@
-# Traceweld 0.1.1 · Synthetic investigation workstation
+# Traceweld 0.2.0 · candidate release notes
+
+Adds local OTLP timing and dependency inspection, explicit native B1 import,
+a strict sidecar bridge via CLI, reproducible masked bundles and a separate
+versioned development panel. The workstation adds a linked inspector, zoom,
+tabular timing, same-snapshot comparison and a three-case walkthrough.
+The original 18 synthetic replays retain their payloads. The new import route
+accepts bounded files on loopback only. The operational worker
+and private study materials remain outside the distribution.
+
+Use this build for local engineering review. Interpretability and safety limits
+apply even when stream checks pass. No external validation, response-time
+study or superiority claim. Keep the previous version and runtime environment
+during rollout. The Phase 2 guide describes compatibility and rollback.
+
+## Historical v0.1.1 notes
+
+The following comparison and platform statements are from the previous release.
+They were not used to qualify 0.2.0.
+
+### Traceweld 0.1.1 · Synthetic investigation workstation
 
 The local workstation includes typed telemetry, trace and receipt inspection,
 concurrent contributions, episode boundaries, explicit abstention and JSON export.
@@ -6,7 +26,7 @@ Phase rules are the default. ML ranking is experimental.
 
 > Traceweld is an independently developed software engineering workbench for synthetic incident investigations. Reported diagnostic results come from synthetic engineering development fixtures with recurring templates. Independent scientific and diagnostic research qualification remains pending. The experimental lightweight ML filter showed no improvement in final diagnostic accuracy over the deterministic path in this comparison. The operational diagnostic worker is outside this release.
 
-## How the development comparison was made
+### How the development comparison was made
 
 Engineers specified outcomes for 22 patterns. The patterns recur across
 eight fit configurations and eight disjoint validation configurations
@@ -25,7 +45,7 @@ full study. The source exposes the simulator's 22 patterns, but excludes the
 original schedules, answer keys, scorer and review records. Anyone considering
 blind review should disclose prior exposure before accepting an assignment.
 
-## Installation and limitations
+### Installation and limitations
 
 Follow README.md for checksum verification and installation. Tested locally on
 Apple silicon macOS with Python 3.12, Chromium, Chrome, Firefox and WebKit.
@@ -33,3 +53,18 @@ No Safari, mobile hardware or other OS qualification. No external telemetry,
 live provider, automatic remediation or production reliability claim.
 The source and workstation ZIPs have the same root name. Extract separately.
 See LICENSE, NOTICE and notices/ for distribution terms.
+
+## Final qualification addendum for the unpublished candidate
+
+Native and sidecar admission now require explicit loss counters, task join
+semantics and synchronous or asynchronous flags. A decimal clock that rounds
+to a whole millisecond cannot pass as exact. Full, valid Phase 1 bundles
+retain their schema. The browser cross-checks support sets, witness thresholds,
+trace offsets and shared provenance. Keyboard, reflow, contrast and installed
+restart checks cover the updated interface.
+
+The corrective candidate removes four absent owner citations from each of
+20 withheld simulator reports. The original challenge still misses one of
+four positives per mode. That incident lacks a second recovery observation
+on one path, so the separate evidence-based decision is to withhold.
+See docs/engineering/corrective.md for both baselines and their limits.

@@ -200,7 +200,8 @@ def verify_fact(
         valid = [
             m
             for m in markers
-            if m.version == r.version and m.change == ("configure" if kind == "configuration" else "deploy")
+            if m.version == r.version
+            and m.change == ("configure" if kind == "configuration" else "deploy")
         ]
         if not valid or not base:
             return "unavailable"

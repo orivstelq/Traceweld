@@ -83,5 +83,7 @@ def read_replay(
     index: Annotated[int, Path(ge=0, lt=len(REPLAYS))], mode: Mode = "deterministic"
 ) -> Response:
     return Response(
-        render(index, mode), media_type="application/json", headers={"Cache-Control": "no-store"}
+        render(index, mode),
+        media_type="application/json",
+        headers={"Cache-Control": "no-store", "X-Traceweld-Schema": "replay-1"},
     )

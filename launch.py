@@ -8,7 +8,7 @@ from pathlib import Path
 from zipfile import ZipFile
 
 HERE = Path(__file__).resolve().parent
-VERSION = "0.1.1"
+VERSION = "0.2.0"
 
 
 def verify(pin: str, root: Path) -> None:
@@ -36,13 +36,15 @@ if __name__ == "__main__":
     parser.add_argument("pin")
     parser.add_argument("runtime", type=Path)
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--bundle", type=Path)
     args = parser.parse_args()
     verify(args.pin, args.runtime)
     print("Delivery and runtime match the pinned distribution.", flush=True)
     if not args.check:
+        extra = ["--bundle", str(args.bundle.absolute())] if args.bundle else []
         os.chdir(args.runtime)
         os.environ.pop("OPENAI_API_KEY", None)
         os.environ.update(
             TW_EVALUATION="offline", TRACEWELD_AI_ENABLED="false", TRACEWELD_LIVE_API_ENABLED="false"
         )
-        os.execv(sys.executable, [sys.executable, "-B", "-E", "-s", "-m", "traceweld.workbench"])
+        os.execv(sys.executable, [sys.executable, "-B", "-E", "-s", "-m", "traceweld.workbench", *extra])

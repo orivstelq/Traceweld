@@ -82,7 +82,7 @@ def verify(snapshot: Capture, proposals: tuple[Hypothesis, ...]) -> Report:
                 support = []
                 for t in refs:
                     support.extend([t, by[t].ingress])
-                    if owner := c.receipts[t].holder:
+                    if (owner := c.receipts[t].holder) and owner in rows:
                         support.append(owner)
                     for b in by[t].baseline:
                         support.extend([b, rows[b].parent or ""])

@@ -1,0 +1,20 @@
+{
+  "version": "challenge-v3",
+  "scope": "exposed development evidence",
+  "v2": {
+    "spec": "cc6648b80b1d510bc065f56a4e28345a7a2e3fd6432f8bf342051ec14d9b4ede",
+    "scorer": "2aa67dcc98a2d69d197bf8586f7eb7b192898a2f66674bad003640694ca7207c",
+    "screen": "0de94dfb7a29e24ba22168a7e913f4873297081f4930b83aa96fecdbb0171889",
+    "predictions_without_timings": "42841c0481995915f95171b52b01ab299f71ea4c9daa8a5fe266b33f307383e5",
+    "scores_without_timings": "4b519af8f9da99f6496185119c0e17c0d1c90c12c4fc0ebaac26080c66edd81c"
+  },
+  "minimum_recovery_per_affected_path": 2,
+  "insufficient": {
+    "branches": {
+      "nominal_tail": {"0": 3, "1": 1},
+      "decision": [],
+      "additional_codes": {"deterministic": [], "learned": ["MISSING_PROPOSAL"], "combined": []},
+      "codes": ["EPISODE_BOUNDARY_UNCERTAIN", "UNEXPLAINED_SYMPTOMS"]
+    }
+  }
+}

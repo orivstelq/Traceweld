@@ -1,0 +1,14 @@
+[
+ ["branches",["qq...","..jj.",".....","....."],"",[[0,[0,1],"query"],[1,[2,3],"journal"]],null],
+ ["mixed",["qjqj..","......"],"",[[0,[0,1,2,3],"query"],[0,[0,1,2,3],"journal"]],null],
+ ["recovered",["qq..qq.."],"",[[0,[0,1],"query"],[0,[4,5],"query"]],null],
+ ["backoff",[".rr....",".......","......."],"",[[0,[1,2],"retry"]],null],
+ ["quiet",["......","......","......","......"],"",[],"NO_MATERIAL_SYMPTOM"],
+ ["counter",["jj....","......"],"loss",[],"INCOMPLETE_STREAM_CONTINUITY"],
+ ["missing",[".qq..."],"timer",[],"MISSING_TELEMETRY"],
+ ["open",["qq....","....jj"],"",[],"EPISODE_BOUNDARY_UNCERTAIN"],
+ ["scheduler",["..uu..."],"",[],"UNMEASURED_CONFOUNDER"],
+ ["lock",["..uu..."],"",[],"UNMEASURED_CONFOUNDER"],
+ ["clock",["qq....."],"skew",[],"reject"],
+ ["arrival",["..jj...."],"late",[],"reject"]
+]

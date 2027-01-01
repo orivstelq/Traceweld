@@ -24,12 +24,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{
-const root=document.documentElement.dataset, mode=localStorage.getItem('theme');
-root.theme=mode==='system'?(matchMedia('(prefers-color-scheme:light)').matches?'light':'dark'):mode==='light'?'light':'dark';
-root.density=localStorage.getItem('density')||'comfortable';
-root.transparency=localStorage.getItem('transparency')||'auto';
-}catch{}`,
+            __html: `document.documentElement.dataset.theme=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"`,
           }}
         />
       </head>

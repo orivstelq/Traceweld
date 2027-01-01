@@ -1,0 +1,92 @@
+name: Offline qualification
+on:
+  workflow_dispatch:
+    inputs:
+      commit:
+        description: Reviewed full commit SHA
+        type: string
+        required: true
+      tree:
+        description: Approved Git tree SHA
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  workstation:
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        runner: [ubuntu-24.04, macos-15]
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 35
+    env:
+      EXPECTED_SHA: ${{ inputs.commit }}
+      EXPECTED_TREE: ${{ inputs.tree }}
+      NEXT_TELEMETRY_DISABLED: "1"
+      TW_EVALUATION: offline
+      TRACEWELD_LIVE_API_ENABLED: "false"
+      TRACEWELD_AI_ENABLED: "false"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Match the authorized snapshot
+        id: snapshot
+        run: |
+          test "$GITHUB_EVENT_NAME" = workflow_dispatch
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          test "$(git rev-parse HEAD^{tree})" = "$EXPECTED_TREE"
+          git show -s --format="%H %T"
+          uname -sm
+          case "${{ matrix.runner }}:$(uname -sm)" in
+            "ubuntu-24.04:Linux x86_64"|"macos-15:Darwin arm64") ;;
+            *) exit 1 ;;
+          esac
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          package-manager-cache: false
+          node-version: 26.15.0
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+        with:
+          cache: false
+          version: 11.25.0
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951
+        with:
+          version: 0.13.14
+          enable-cache: false
+      - run: |
+          uv python install 3.12.16
+          uv sync --frozen --python 3.12.16
+          uv lock --check
+          .venv/bin/python -m pytest -q
+          sh tests/examples.sh "$RUNNER_TEMP/demo"
+      - working-directory: apps/web
+        run: |
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm lint
+          pnpm typecheck
+          pnpm test
+          TW_BUILD_REVISION="$(cat ../../REVISION)" pnpm build
+          pnpm exec playwright install --with-deps chromium firefox webkit
+      - run: |
+          node tests/browser.mjs "$RUNNER_TEMP/demo"
+          node tests/matrix.mjs "$RUNNER_TEMP/demo"
+          node tests/extended.mjs "$RUNNER_TEMP/demo"
+          .venv/bin/python scripts/preview.py "$RUNNER_TEMP/public"
+          .venv/bin/python -m http.server 4188 --bind 127.0.0.1 --directory "$RUNNER_TEMP/public" &
+          preview=$!
+          trap 'kill "$preview"' EXIT
+          sleep 1
+          kill -0 "$preview"
+          node tests/preview.mjs http://127.0.0.1:4188/traceweld/ "$RUNNER_TEMP/demo" "$RUNNER_TEMP/public"
+          .venv/bin/python scripts/qualify.py "$RUNNER_TEMP/candidate"
+          cat "$RUNNER_TEMP/candidate/verification.json"
+          git diff --exit-code -- uv.lock apps/web/pnpm-lock.yaml REVISION
+      - name: Audit withheld bindings
+        if: ${{ !cancelled() && steps.snapshot.outcome == 'success' }}
+        run: PYTHONPATH=. .venv/bin/python tests/comparison.py "$RUNNER_TEMP/comparison"
+      - name: Verify original and adjudicated development panels
+        if: ${{ !cancelled() && steps.snapshot.outcome == 'success' }}
+        run: PYTHONPATH=. .venv/bin/python tests/adjudicated.py "$RUNNER_TEMP/challenge"

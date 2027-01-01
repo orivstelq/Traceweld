@@ -1,33 +1,51 @@
-# Traceweld 0.2.0 · local release candidate
+# Traceweld 0.2.0
 
-Inspect a synthetic checkout incident or open an exported trace on your own
-machine. Follow recorded calls and timings to their source observations.
+[Download v0.2.0](https://github.com/orivstelq/Traceweld/releases/tag/v0.2.0) · [Project website](https://traceweld.sidbajoji.dev/) · [Read-only interactive demo](https://traceweld.sidbajoji.dev/traceweld/evidence/)
+
+The browser demo uses prerecorded synthetic examples. Install the workstation
+to inspect an exported trace on your own machine. Follow recorded calls and timings to their source observations.
 Standard OTLP spans support description only. Checkout findings require a
 separate, complete B1 capture with receipts. Phase rules are the default.
 The experimental filter has no demonstrated diagnostic advantage.
 
 ## Install the workstation
 
-Keep all nine files from one verified delivery in a clean directory. Use
-CPython 3.12 and uv. Obtain the SHA-256 of SHA256SUMS separately from a
-trusted source. Substitute that digest for PIN below. Compare the first line
-before continuing, then stop on any failure. The checks establish integrity.
-They cannot authenticate the publisher.
+Use CPython 3.12 and uv. The prebuilt workstation has been verified on
+Apple silicon macOS and Linux x86-64. It needs no Node.js, database or API
+key. Keep the nine uploaded [release assets](https://github.com/orivstelq/Traceweld/releases/tag/v0.2.0)
+in a clean directory. Skip the GitHub-generated source downloads. You can
+also download the nine assets with the GitHub CLI.
 
 ```sh
-shasum -a 256 SHA256SUMS
+mkdir traceweld-0.2.0-delivery
+cd traceweld-0.2.0-delivery
+gh release download v0.2.0 --repo orivstelq/Traceweld
+```
+
+Compare the SHA-256 of SHA256SUMS with the release notes through a trusted
+channel. The checks below stop on a mismatch. They verify integrity and do
+not authenticate a publisher.
+
+```sh
+(
+set -eu
+PIN=e9affcda997e305479a8d99bd8583c4f1b6329f344129e35e53044a2d6817e11
+echo "$PIN  SHA256SUMS" | shasum -a 256 -c -
 shasum -a 256 -c SHA256SUMS
 unzip traceweld-0.2.0-workbench.zip
 export UV_PROJECT_ENVIRONMENT="$PWD/.env-runtime"
 uv sync --project traceweld-0.2.0 --no-dev --frozen
-.env-runtime/bin/python -I -B launch.py PIN traceweld-0.2.0 --check
-.env-runtime/bin/python -I -B launch.py PIN traceweld-0.2.0
+.env-runtime/bin/python -I -B launch.py "$PIN" traceweld-0.2.0 --check
+.env-runtime/bin/python -I -B launch.py "$PIN" traceweld-0.2.0
+)
 ```
 
 Use --offline with uv when the cache is populated. Keep the environment
 outside the runtime. The launcher checks every installed file. Use -B for
 additional Python commands inside a verified runtime and write results
-elsewhere. Stop the server with Control-C.
+elsewhere. Stop the server with Control-C. To roll back, keep the prior
+installation intact and use its own environment, verified launcher and pin.
+Never unpack one version over another.
 
 ## First investigation
 
@@ -86,16 +104,24 @@ tw evaluate --out "$D/development.results.json"
 Read the [format and limitations](docs/engineering/phase-1.md), [development
 protocol](docs/engineering/evaluation-v1.md), [workstation and release
 guide](docs/engineering/phase-2.md), NOTES.md, LICENSE and NOTICE. Preserve
-the notices directory. This candidate has no publication or independent
-research qualification.
+the notices directory.
 
-## Final review
+## Qualification and limits
 
-Read the [original findings](docs/engineering/final.md) and the
-[corrective review](docs/engineering/corrective.md) together. The 0.2.0 files are for local review only. The current public
-download remains [v0.1.1](https://github.com/orivstelq/Traceweld/releases/tag/v0.1.1).
+See the [release record](docs/engineering/release-0.2.0.md), [original findings](docs/engineering/final.md)
+and [corrective review](docs/engineering/corrective.md). The frozen delivery
+includes its pre-release review documents. This page and the release notes
+supersede their publication status. Use the v0.2.0 tag when reproducing
+the distributed archives.
 
-From the reviewed source tree, run
+Each mode matched 9/10 original challenge decisions. Sensitivity was 3/4.
+All 3/3 sufficiently observed positives were recovered, and all 6/6 controls
+were correctly withheld. The same predictions matched 10/10 decisions when
+conditioned on the evidence available. Independent scientific validation is
+outstanding. The experimental learned filter has no demonstrated accuracy
+advantage over the deterministic default.
+
+From the tagged source tree, run
 `bash scripts/final.sh "$NEW_DIRECTORY" "$V011_DELIVERY"` with populated
 caches, installed development tools and all three browsers. Each stage keeps
 its own output. The command exits nonzero while any gate fails. The separate

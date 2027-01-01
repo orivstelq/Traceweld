@@ -2,7 +2,7 @@
 
 This record supplements the [first qualification](final.md) of tree
 `c76d311087b2a1ceaf83deee40a671b995b6ccfc`. Both failures remain in the
-historical record. Publication requires separate approval.
+historical record. See the [release record](release-0.2.0.md) for the published revision.
 
 ## Citation compatibility
 

@@ -6,6 +6,8 @@ import { createHash } from "node:crypto";
 const base = process.argv[2],
   dir = resolve(process.argv[3]),
   site = resolve(process.argv[4], "traceweld");
+const demo = new URL("/traceweld/evidence/", base).href;
+const records = new URL("/traceweld/recordings/", base);
 const server = await serve();
 const results = [];
 try {
@@ -14,9 +16,16 @@ try {
     await readFile(resolve(site, "recordings/index.json")),
   );
   assert.equal(manifest.revision, (await readFile("REVISION", "utf8")).trim());
+  const served = async (name) => {
+    const result = await fetch(new URL(name, records), { redirect: "error" });
+    assert.equal(result.status, 200);
+    return Buffer.from(await result.arrayBuffer());
+  };
+  assert.deepEqual(JSON.parse(await served("index.json")), manifest);
   for (const [key, sha] of Object.entries(manifest.files)) {
     const raw = await readFile(resolve(site, "recordings", key + ".json"));
     assert.equal(hash(raw), sha);
+    assert.equal(hash(await served(key + ".json")), sha);
     const entries = JSON.parse(raw);
     if (key === "trace") {
       const r = await fetch(server.origin + "/api/engineering/open", {
@@ -67,6 +76,21 @@ try {
         return r.continue();
       });
       await p.goto(base);
+      assert.equal(await p.locator(".go").evaluate((a) => a.href), demo);
+      assert.match(await p.locator("#install").innerText(), /v0\.2\.0/);
+      assert.doesNotMatch(
+        await p.locator("body").innerText(),
+        /@@[A-Z]+@@|v0\.1\.1/,
+      );
+      await p.emulateMedia({ colorScheme: "dark" });
+      const dark = await new AxeBuilder({ page: p })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+        .analyze();
+      assert.deepEqual(
+        dark.violations.map((v) => v.id),
+        [],
+      );
+      await p.emulateMedia({ colorScheme: "light" });
       const links = await p
         .locator("a")
         .evaluateAll((es) => es.map((a) => a.href));
@@ -100,6 +124,11 @@ try {
       await p.keyboard.press("Enter");
       await p.getByRole("heading", { name: "Parallel operations" }).waitFor();
       assert.equal(await p.locator("input[type=file],.open,dialog").count(), 0);
+      const toggle = p.getByRole("button", { name: "Toggle theme" });
+      await toggle.focus();
+      await p.keyboard.press("Enter");
+      await p.locator('html[data-theme="dark"]').waitFor();
+      await toggle.click();
       await p.locator(".finding").last().click();
       await p.locator(".binding button").first().click();
       await p.getByRole("button", { name: "Compare", exact: true }).click();
@@ -109,9 +138,18 @@ try {
         ["trace", "Trace observations"],
         ["conflict", "Counter mismatch"],
       ]) {
-        await p.goto(base + "evidence/#" + hash);
+        await p.goto(demo + "#" + hash);
         await p.reload();
         await p.getByRole("heading", { name: title }).waitFor();
+        if (hash === "conflict") {
+          const failed = p
+            .getByRole("button", { name: /Failed checks/ })
+            .first();
+          const id = await failed.getAttribute("title");
+          assert.ok(id);
+          await failed.click();
+          await p.getByText(id, { exact: true }).waitFor();
+        }
       }
       await p.setViewportSize({ width: 360, height: 800 });
       await p.getByRole("button", { name: "Investigations" }).click();

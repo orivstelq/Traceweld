@@ -6,7 +6,6 @@ import tempfile
 from hashlib import sha256
 from pathlib import Path
 
-from qualify import OLD_PIN
 from release import INPUTS, ROOT, WEB, build, revision, validate
 
 sys.path.insert(0, str(ROOT))
@@ -17,6 +16,9 @@ from traceweld.workbench.files import MODES
 
 from traceweld.research.contracts import encode
 from traceweld.workbench.api import REPLAYS, render
+
+# Detached digest of the nine-file v0.2.0 delivery. Keep this outside the ZIPs.
+RELEASE_PIN = "e9affcda997e305479a8d99bd8583c4f1b6329f344129e35e53044a2d6817e11"
 
 
 def emit(dest):
@@ -87,7 +89,7 @@ def emit(dest):
     w = data["capture"]["window"]
     for key, value in [
         ("BARS", bars),
-        ("PIN", OLD_PIN),
+        ("PIN", RELEASE_PIN),
         ("REV", revision()),
         ("WINDOW", str((w["cutoff"] - w["start"]) / 1000)),
         ("WITNESSES", witnesses),
@@ -98,6 +100,19 @@ def emit(dest):
     (site / "LICENSE.txt").write_bytes((ROOT / "LICENSE").read_bytes())
     (site / "NOTICE.txt").write_bytes(
         b"\n".join((ROOT / k).read_bytes() for k in INPUTS if k == "NOTICE" or k.startswith("notices/"))
+    )
+
+    # Keep the qualified demo at its original subpath on the custom domain.
+    # The root page also preserves the original public license and icon paths.
+    (dest / "index.html").write_text(html.replace('href="evidence/', 'href="traceweld/evidence/'))
+    for key in ("LICENSE.txt", "NOTICE.txt", "brand/favicon.svg", "brand/apple-touch-icon.png"):
+        target = dest / key
+        target.parent.mkdir(exist_ok=True)
+        target.write_bytes((site / key).read_bytes())
+    (dest / "lucide.txt").write_bytes((ROOT / "notices/lucide-react/LICENSE").read_bytes())
+    (dest / "404.html").write_text(
+        '<!doctype html><html lang="en"><title>Traceweld · Page unavailable</title>'
+        '<h1>Page unavailable</h1><a href="/">Return to Traceweld</a></html>'
     )
 
 

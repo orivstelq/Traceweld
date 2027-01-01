@@ -3,7 +3,8 @@
 Historical record for the first candidate. See the [corrective review](corrective.md)
 for the subsequent compatibility decision and adjudication.
 
-**Hold publication.** This is an engineering candidate for review on Apple
+**Initial decision at the time of review — hold publication.** See the [subsequent release](release-0.2.0.md).
+This was an engineering candidate for review on Apple
 silicon macOS. Evidence is local and self-reviewed. There is no independent
 diagnostic result, external distribution, speedup claim or ML advantage.
 
@@ -179,7 +180,7 @@ and visit [the local preview](http://127.0.0.1:4188/traceweld/).
 The asset manifest hashes the recordings and the static build pins that
 manifest. There is no upload interface or backend. The template, preview
 builder and website tests are separate from the workstation delivery.
-The public website still advertises the verified v0.1.1 delivery.
+At this review the public website advertised the verified v0.1.1 delivery.
 
 Keep the [rollout and rollback procedure](phase-2.md) and the detached
 delivery record. The launcher must reject a missing file as well as an

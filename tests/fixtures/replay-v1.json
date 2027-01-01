@@ -1,0 +1,569 @@
+{
+  "http": {
+    "conflict": {
+      "combined": {
+        "bytes": "1bf559d186b0a23f5db1cdb85929420c02b49c08b5e90d069472fd7504660b7b",
+        "claims": [],
+        "codes": [
+          "CONFLICTING_EVIDENCE",
+          "UNEXPLAINED_SYMPTOMS"
+        ],
+        "complete": false,
+        "semantic": "b2260f5f4d58aa9ece925b3a78dc927a64206d9bf82404a38bcec6052f21d7c0"
+      },
+      "deterministic": {
+        "bytes": "2f0141a7c58491d5ef5e49288ae7de3a5f0b516acde4efba97275a2eae0242b3",
+        "claims": [],
+        "codes": [
+          "CONFLICTING_EVIDENCE",
+          "UNEXPLAINED_SYMPTOMS"
+        ],
+        "complete": false,
+        "semantic": "018f84ca17f0f274908e9f686406e7a17383902f05306e2b273cbebba1690ff5"
+      },
+      "learned": {
+        "bytes": "2a244a0b159fb1c516c75d513792373745c09812fa1a502319800e5846e5bc9e",
+        "claims": [],
+        "codes": [
+          "CONFLICTING_EVIDENCE",
+          "MISSING_PROPOSAL",
+          "UNEXPLAINED_SYMPTOMS"
+        ],
+        "complete": false,
+        "semantic": "25c97b719516cbabb3b9e7329a22c402e6e3a4dffd994054fa8bf08f18a124e7"
+      }
+    },
+    "confounded": {
+      "combined": {
+        "bytes": "97eff597432b32f2c1efd91c6d08600d6d3d0010bbf43e2faaec0488cf211cf5",
+        "claims": [],
+        "codes": [
+          "AMBIGUOUS_MECHANISM",
+          "UNEXPLAINED_SYMPTOMS"
+        ],
+        "complete": true,
+        "semantic": "91625238fbbb45f2fd07cf185e98f28f973dde65bf9b146c53ab8308da44e7e5"
+      },
+      "deterministic": {
+        "bytes": "5ee1eca8dcdc240540809f3b3ee4184a82e328fc9c94d78446d4d63e129e4bd5",
+        "claims": [],
+        "codes": [
+          "AMBIGUOUS_MECHANISM",
+          "UNEXPLAINED_SYMPTOMS"
+        ],
+        "complete": true,
+        "semantic": "addff96801f901c7fa3dc5b6e7f0bc1f7bcb477c62306f16a0cf25fb8f09285a"
+      },
+      "learned": {
+        "bytes": "c5a15c5d5bfc6f9f8ac7756c96b47081c10c9d995cd16de74d9431c6ce2f7bb5",
+        "claims": [],
+        "codes": [
+          "AMBIGUOUS_MECHANISM",
+          "UNEXPLAINED_SYMPTOMS"
+        ],
+        "complete": true,
+        "semantic": "5575e8ffeb5d657a774e6c180d78e7fdbf5e2ad8d20ae7e6a7768f2640ea687c"
+      }
+    },
+    "gap": {
+      "combined": {
+        "bytes": "20f158235662d304eb6ea6c83421a2b797ac083a5390653b50b8cc75318ec7a1",
+        "claims": [],
+        "codes": [
+          "INCOMPLETE_STREAM_CONTINUITY",
+          "UNEXPLAINED_SYMPTOMS"
+        ],
+        "complete": false,
+        "semantic": "6b60075916cd6ba603159c01443df2114d4a63c6f33b2f17b3ff89332c413640"
+      },
+      "deterministic": {
+        "bytes": "3f9d797ed22064415d68db81170827e53393f15eeb9572a50765ac323fa6a352",
+        "claims": [],
+        "codes": [
+          "INCOMPLETE_STREAM_CONTINUITY",
+          "UNEXPLAINED_SYMPTOMS"
+        ],
+        "complete": false,
+        "semantic": "66113cc201953a6003d7428fd291db809cd442d6f191548639bcee9d95aef8bc"
+      },
+      "learned": {
+        "bytes": "54f61d049c03e4a7376f72512470f8d78cfef69057573d39a3414108e3c95ad8",
+        "claims": [],
+        "codes": [
+          "INCOMPLETE_STREAM_CONTINUITY",
+          "MISSING_PROPOSAL",
+          "UNEXPLAINED_SYMPTOMS"
+        ],
+        "complete": false,
+        "semantic": "472d29275de1e74917635501847f4f73f2bb26cfde06bcb254184d8e50a9ba45"
+      }
+    },
+    "gradual": {
+      "combined": {
+        "bytes": "a8d7a4c68c045a8a9a7ff4e3e27c423081f3deed27d110ea4f189ada475be77a",
+        "claims": [
+          "query"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "953f0e8e08ecfc5a7ccd66a816aeeb8436cb2889ab27e85f58e220a6715a2daa"
+      },
+      "deterministic": {
+        "bytes": "df6961958213ae4985cabd68bdf0eed072cdf93838b957f551a0d3f3438b15dd",
+        "claims": [
+          "query"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "85e410c00f1bc7f2c902c8bad33450a47fc0daf16fe4ea85e8d74c28aa8ec217"
+      },
+      "learned": {
+        "bytes": "dfe661c3cf729c9aa186613867632632ef4e2fbf81ab616df863817e8645e8a9",
+        "claims": [
+          "query"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "c856498eef73b6d1de5390a8cbed8986d8259c564d0843df51f242e4026d7ae8"
+      }
+    },
+    "holder": {
+      "combined": {
+        "bytes": "c0ac61decf73315d4ff567043c3c21d04da0dbd0cd516432cd18259f78d3d5d9",
+        "claims": [
+          "holder"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "a7871d008f7b3d9805224ecf5ce334e491f244db4d8407c8db5a49e73e2cdc98"
+      },
+      "deterministic": {
+        "bytes": "0f8db91b34b6926a98bcbcd22931b9cc09d03a5448e0a0a288426df203fa0e35",
+        "claims": [
+          "holder"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "492944b5ec02a3c535a56c39325302e5410a11e6cd91c6d4861038c3216d83b4"
+      },
+      "learned": {
+        "bytes": "141e4ab18982d8e5378494801bcdd9cfef798e64182e9f1c15a618052ec8c501",
+        "claims": [
+          "holder"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "33c6db6d4a011479724bb350a1dc30dc3b8ab052c1fd927eca2ee89f012385f4"
+      }
+    },
+    "journal": {
+      "combined": {
+        "bytes": "f71a53cfda8adba0c59073f638f413c32a46961333350dbf14df85708036f2c0",
+        "claims": [
+          "journal"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "403428d4feffb830006a480f2049215e24572d86d9155933b7d37a5834602a87"
+      },
+      "deterministic": {
+        "bytes": "ad619cc0ef84948aa06b282a8b3be25d882deda609b918369ce8c383041c7a45",
+        "claims": [
+          "journal"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "0dd3df9756a274dc21a70241676720ccd0066eb74e97368985570bdec2542c3e"
+      },
+      "learned": {
+        "bytes": "757e626eb6f24c34135e1f5d3325787ee1d88781b9940d12f5e4d45f696affdf",
+        "claims": [
+          "journal"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "aaa516c7d2d28144c1a6b07d6ff840b87097460894850be0147f8dee5e91a092"
+      }
+    },
+    "late": {
+      "combined": {
+        "bytes": "89234074f20b6c43dd3681effcbaab01bbe36c733e5fbb35bd2b625b3e9b3d49",
+        "claims": [],
+        "codes": [
+          "AMBIGUOUS_MECHANISM",
+          "UNEXPLAINED_SYMPTOMS"
+        ],
+        "complete": true,
+        "semantic": "da7e2e472d0dc4a4fa254f42deb926d76c1c7f293588657c37203ae72dd3874d"
+      },
+      "deterministic": {
+        "bytes": "1138a05f31c065295c4307fc30cd926dd454b6526b9c6cd2cf41052d562ebff0",
+        "claims": [],
+        "codes": [
+          "AMBIGUOUS_MECHANISM",
+          "UNEXPLAINED_SYMPTOMS"
+        ],
+        "complete": true,
+        "semantic": "521ea460d155aa2bf5c01fb2b1a789fd356186dfb004bbee2a926e576d902553"
+      },
+      "learned": {
+        "bytes": "21013cf8cff89415940998f3a8391ea6fc9f8e841ebfc98331fabab68fc924d1",
+        "claims": [],
+        "codes": [
+          "AMBIGUOUS_MECHANISM",
+          "UNEXPLAINED_SYMPTOMS"
+        ],
+        "complete": true,
+        "semantic": "1f804bc696f34154102420c4c1ccdaeabcbc73b7a19a4694a460d261a5067146"
+      }
+    },
+    "load": {
+      "combined": {
+        "bytes": "9b6db770735d0507b86479afff6364c1d64486d5d33faca4a7211d241f5aec30",
+        "claims": [
+          "query"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "199f4bf2633a4a1281eae80c3781e972d232d348b80412b1fd821e7875564476"
+      },
+      "deterministic": {
+        "bytes": "5a3caf673da26e856ea37b436f1eaa9f6d3366321c7ce0cd8f63762f2eb01e9f",
+        "claims": [
+          "query"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "5ae4b207312ddaa448a7535d5a1c7eb053f8886d4bc8f8211a39dac174ca83d9"
+      },
+      "learned": {
+        "bytes": "6a8fa8a1b20e2b76dbaa3814fb4399b9a115c7a2babc39885e0fab05e163da77",
+        "claims": [
+          "query"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "72832618c79a5f9aa3ce2712096c4934a0be14d7f9b1a9d8f541cb6de690ca01"
+      }
+    },
+    "missing": {
+      "combined": {
+        "bytes": "d85317b8a71b7e6af27501dfb77b73df9646b4c6bf3e98d1d83a881c6224c295",
+        "claims": [],
+        "codes": [
+          "MISSING_TELEMETRY",
+          "UNEXPLAINED_SYMPTOMS",
+          "UNMEASURED_CONFOUNDER"
+        ],
+        "complete": false,
+        "semantic": "bbb82ef0ce9d506fdee811b48af6a850be9047430dfc0c7c23636e36bf1de4d0"
+      },
+      "deterministic": {
+        "bytes": "d3cc97e25bb99b980c8c36b148f76a8d8ea0637f07ab9e62c3c3cd2307bf2131",
+        "claims": [],
+        "codes": [
+          "MISSING_TELEMETRY",
+          "UNEXPLAINED_SYMPTOMS",
+          "UNMEASURED_CONFOUNDER"
+        ],
+        "complete": false,
+        "semantic": "2a48a7ad6ba9c428efe1594540575b612af2f21ae12a815c1e3e87a34748e987"
+      },
+      "learned": {
+        "bytes": "2daf99e75db88d05c9c471b0044a732ea3b41267df286b0923bde017f176e3cd",
+        "claims": [],
+        "codes": [
+          "MISSING_TELEMETRY",
+          "UNEXPLAINED_SYMPTOMS",
+          "UNMEASURED_CONFOUNDER"
+        ],
+        "complete": false,
+        "semantic": "51cfe8067cdb448d6b67c186a70c42535057fe2953b77e034c1467b1e8336fb9"
+      }
+    },
+    "normal": {
+      "combined": {
+        "bytes": "39d4faf59193d493b9cfef9982048790e0f28502f40c54c2717c0e70a356cbed",
+        "claims": [],
+        "codes": [
+          "NO_MATERIAL_SYMPTOM"
+        ],
+        "complete": true,
+        "semantic": "3f4603edec7e19972fce550b72a8477d2da3b3b8920709dcd07a98fca79bf8c0"
+      },
+      "deterministic": {
+        "bytes": "7008c124653e57905fcd4699f2bf5ef2cdd25b95c264c4f7318f7021d3e25fed",
+        "claims": [],
+        "codes": [
+          "NO_MATERIAL_SYMPTOM"
+        ],
+        "complete": true,
+        "semantic": "b04839fa65006ea77808a11687f983f1668f01f385b24bc356dde3af5c36f669"
+      },
+      "learned": {
+        "bytes": "8015264f149c5281659100175e10d8810bfb145d6475876b8ba843f8697e3751",
+        "claims": [],
+        "codes": [
+          "NO_MATERIAL_SYMPTOM"
+        ],
+        "complete": true,
+        "semantic": "769924f63f5e69e1ae27ab4fb2cbe1f673efbe2be5b07d3ece56067c3295f511"
+      }
+    },
+    "overlap": {
+      "combined": {
+        "bytes": "46d69179c70a88fe7e245224390d8b8b8f046a53aa129797bef9df60c7ce04b9",
+        "claims": [
+          "query",
+          "journal"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "201c80e98cf30ce0ae8ad48407de2e571f97942dfcf2cb5d7b1955e537265355"
+      },
+      "deterministic": {
+        "bytes": "79afc175d5f6ae88bc7d21162f173559be3cb33209a6ed847df3a3ce9abdd0c8",
+        "claims": [
+          "query",
+          "journal"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "4d74a085209ee000b2a006a8925c22901b59993c9b2fed55820fe4cbb4be8be7"
+      },
+      "learned": {
+        "bytes": "496fa6ca47878cf6f9e7422e2874581f80ccd583022ddd0f6877f014b34e0852",
+        "claims": [
+          "query",
+          "journal"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "f7f09cbc2c2faf5c8d4035eea95db21df843a0683a9aebc7cdb8152647546697"
+      }
+    },
+    "parallel": {
+      "combined": {
+        "bytes": "9a214ca4fc800d461c8f66060676f532c57601982bb52c0a412a5259e209ab02",
+        "claims": [
+          "query",
+          "journal"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "7eed92e0850993597211a6b5b4519400eed21f759056a5a574b22003a773936a"
+      },
+      "deterministic": {
+        "bytes": "1306a9b83013362b83d3947fb4c829b3c49cc6d1b2b7c986d5f3aeca244039ed",
+        "claims": [
+          "query",
+          "journal"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "388ea2e25ac2a62ee58e05b36075e437f4613491819d412cc8f35352d7cd0a13"
+      },
+      "learned": {
+        "bytes": "a930992d50541b282701193481df4c887be8552a85b18f50a12432825cbbdd20",
+        "claims": [
+          "query",
+          "journal"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "3f2f361b2547ffb449fd2f4c37ee782aafd9e4f956d12a9d77f4c792f831bf36"
+      }
+    },
+    "query": {
+      "combined": {
+        "bytes": "795c97ef081b3613117839afcc2738e21a8f79568071299a9d1474d576380a2b",
+        "claims": [
+          "query"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "bee293362208e8262019ba2c554a8b7048bd90d13cca783630fd423739c7ba3c"
+      },
+      "deterministic": {
+        "bytes": "ad1faf6c3a6813a147eb2fe8de9d48855a50c4402b0bac3188f2f4e955447b8c",
+        "claims": [
+          "query"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "491584e241e02475f6fadf10d6e71217ee15cffc8566a6bf39faf7cbc0505a5f"
+      },
+      "learned": {
+        "bytes": "370a5396537c48727d99e4b8fe95cfda9e506d733fbf94251606d6b7405992e5",
+        "claims": [
+          "query"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "50e36a71c5c7cd498988db933c7bef0098aff0b95a7760426e1108c23449a87b"
+      }
+    },
+    "relapse": {
+      "combined": {
+        "bytes": "8faba16b4d77914d080dfaa1d682f7274f01c2e602a34c8b09b06dff364b47b4",
+        "claims": [
+          "query"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "bee7ff6798286e0c547fc8b729e58350f7477fe55a886ba9fa2ed368990a22af"
+      },
+      "deterministic": {
+        "bytes": "83d882eb7e372d4c359d7ea8a1f476ce2ab408112d1b6a97038cc922d4cecb06",
+        "claims": [
+          "query"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "1dc9e0f872b12ea5cc7094a30f17bca9a11a13899cd814b106980443ddde06d6"
+      },
+      "learned": {
+        "bytes": "0dc2d7bbdc01f5da89ffe7ce7eda4b06a9663a184bb9f97ca437b0b764fcb926",
+        "claims": [
+          "query"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "8c19eda6f61abd6d9a3314fe1f7db4bd4fe1284e24a8154f972b6ec8c3259656"
+      }
+    },
+    "resolver": {
+      "combined": {
+        "bytes": "d83b313adc072a2d2d821a7cc8d4ebbf2df64b7ec1d006165a0d8a93ce110bb1",
+        "claims": [
+          "resolver"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "33002da8d31b0b23b2fff7d4eca1d636e46702f5375b76a55b205bfef81d2001"
+      },
+      "deterministic": {
+        "bytes": "b8cf9f80463fce78b426c7db1914831ca5fc18e147822b70831b93ccaf8327c9",
+        "claims": [
+          "resolver"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "daad737c341e69418c7a6d6531224a704cf0f97ef0070b22725d8d14824a7e9b"
+      },
+      "learned": {
+        "bytes": "96648b82fe07818d4c084472a3fbfc9451a33814c5f40b762da4cae8e47e0b24",
+        "claims": [
+          "resolver"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "8024e58903824aac28da99d1bed71fbeef38b1897fdd518c26be55282d0eaa62"
+      }
+    },
+    "retry": {
+      "combined": {
+        "bytes": "35af7dec8893b7ab5c9d5163b6a4d75cc604084a5871bb1b8316da2780d2794a",
+        "claims": [
+          "retry"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "b620f0f57a52893d751c82f2a98d9498af83f5e51901faa036437584b1b336d7"
+      },
+      "deterministic": {
+        "bytes": "499dd8dedc4f070ada833d4cf984e149359ab53605a65092dd62badd4104e08b",
+        "claims": [
+          "retry"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "a3d8884316a0b732b7e0e6a7e0f20b20028d2a9adead14eb617aeac24102095b"
+      },
+      "learned": {
+        "bytes": "03238691ec48072993ea619cde55f375d9a362ba33599d598c029691806b0e32",
+        "claims": [
+          "retry"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "fae7add51409b7b940698d365e4a10c3e89247b53abbf75e54abac2373b2d57a"
+      }
+    },
+    "sequential": {
+      "combined": {
+        "bytes": "281c90899b4d12e9a82145a025bb8f62d3b5f898335dce23153b8506f7ac22d4",
+        "claims": [
+          "query",
+          "journal"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "6ed524a48209013336f85ebc6b830085065984eb2520b6eb0e393a78677970ac"
+      },
+      "deterministic": {
+        "bytes": "91610376d53ccce33e729c400f4e63bb2bb886c7b45224be0adbb501f45945e4",
+        "claims": [
+          "query",
+          "journal"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "085e2d0f283659f5f477c95afcfdb560b4dd495c8807a4bcde9a507f55b5f733"
+      },
+      "learned": {
+        "bytes": "b71a7751de909aa24a9b6bd6e44df33d246fb7b6564db1f4412f80bb97778d48",
+        "claims": [
+          "query",
+          "journal"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "f7fefc6ad87fac2b95a982af4357fb1d4e399276bad8d82b6d812c43027c033b"
+      }
+    },
+    "serial": {
+      "combined": {
+        "bytes": "84c196cefed20f7195947fb0de4e96109a50209600cc0a3bb133af27a7cf80ce",
+        "claims": [
+          "query",
+          "journal"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "cebc3c46383b1d7db4dc69db20ef32e869dd9d9731b60ce9f1a1e65bdb82b6c7"
+      },
+      "deterministic": {
+        "bytes": "5eacc56def81e1e7d3120940c497af87c42ee7cb1473284fe35033ed64b356cd",
+        "claims": [
+          "query",
+          "journal"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "50809770634fff985648e3d1b676b90741bb106fdc44ba217acd9de918a12ccf"
+      },
+      "learned": {
+        "bytes": "6c5397e04206486a41885e707da369dc54cfad550041e671a8597d3da58b7f68",
+        "claims": [
+          "query",
+          "journal"
+        ],
+        "codes": [],
+        "complete": true,
+        "semantic": "ecbd0c55934f17c1930b7ff11d86c963024a6a398a3a1a1f703866986464acb9"
+      }
+    }
+  },
+  "matrix": {
+    "differences": {
+      "abstention": 50,
+      "accepted": 0,
+      "accepted_set": 0,
+      "ordered": 86,
+      "set": 50
+    },
+    "semantic": "d4dea5a9e33ce867c3d7eacec0fdf799c61c44f2598d01a1f5c72b7ea96e1497"
+  },
+  "version": 1
+}

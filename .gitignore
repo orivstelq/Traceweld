@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.*_cache/
+.local/
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+*.bundle.json
+*.otlp.json
+*.capture.json
+*.results.json

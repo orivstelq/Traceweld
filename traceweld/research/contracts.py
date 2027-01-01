@@ -303,7 +303,12 @@ class Claim(Frozen):
 class Assessment(Frozen):
     claim: Claim
     state: Literal[
-        "supported", "contradicted", "insufficient", "invalid_reference", "unsupported_type", "human_review"
+        "supported",
+        "contradicted",
+        "insufficient",
+        "invalid_reference",
+        "unsupported_type",
+        "human_review",
     ]
     detail: str
     observed: float | None = None

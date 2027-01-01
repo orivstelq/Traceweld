@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "exposure": "Same-author development material. The simulator, rules and demos were inspected.",
+  "lineage": "manual-schedule-1",
+  "cases": [
+    {"id":"fan", "template":"three lanes", "lanes":["qqq","-jj","----qq"], "expected":[[0,[0,1,2],"query"],[1,[1,2],"journal"],[2,[4,5],"query"]], "reason":"Three independently delayed operations, two concurrent. All have repeated isolated slow phases and recovery."},
+    {"id":"return", "template":"recovery", "lanes":["jj--qq"], "expected":[[0,[0,1],"journal"],[0,[4,5],"query"]], "reason":"Two comparable recoveries separate two interventions."},
+    {"id":"mix", "template":"mixed", "lanes":["qqbjj"], "expected":[[0,[0,1,2,3,4],"query"],[0,[0,1,2,3,4],"journal"]], "reason":"One serial mixture with two isolated witnesses per phase."},
+    {"id":"lookup", "template":"resolution", "lanes":["ddd"], "expected":[[0,[0,1,2],"resolver"]], "reason":"Three isolated lookup waits."},
+    {"id":"retry", "template":"two attempts", "lanes":["rr"], "expected":[[0,[0,1],"retry"]], "reason":"Two temporary responses and measured backoffs followed by successful attempts."},
+    {"id":"queue", "template":"lease", "lanes":["hh"], "expected":[[0,[0,1],"holder"]], "reason":"Both tasks block until another trace releases the same resource."},
+    {"id":"healthy", "template":"ordinary", "lanes":["----","-----"], "expected":"healthy", "reason":"All operations remain at baseline."},
+    {"id":"gap", "template":"sequence", "lanes":["qq","jj"], "fault":"duplicate", "expected":"insufficient", "reason":"One repeated receipt sequence invalidates the whole capture."},
+    {"id":"missing", "template":"timer", "lanes":["jjj"], "fault":"timer", "expected":"insufficient", "reason":"A missing query timer prevents ruling out alternatives."},
+    {"id":"single", "template":"isolated", "lanes":["q"], "expected":"insufficient", "reason":"Only one affected request."},
+    {"id":"partial", "template":"open", "lanes":["qq","--jj"], "fault":"open", "expected":"insufficient", "reason":"Last operation lacks two recovery requests. Withhold globally."},
+    {"id":"pair-a", "template":"hidden", "lanes":["uu"], "expected":"insufficient", "reason":"Unmeasured scheduler delay. No direct timer."},
+    {"id":"pair-b", "template":"hidden", "lanes":["uu"], "expected":"insufficient", "reason":"Unmeasured lock delay. Observationally identical to scheduler delay."},
+    {"id":"ambiguous", "template":"coupled", "lanes":["bbb"], "expected":"insufficient", "reason":"Both timers grow together without isolated witnesses."}
+  ],
+  "traces":[
+    {"id":"tree","parent":[null,0,0],"start":[0,1,3],"end":[10,6,8],"union":[7,0,0],"reason":"Concurrent siblings cover [1,8)."},
+    {"id":"fork","parent":[null,0,1,1],"start":[0,2,3,5],"end":[12,11,4,9],"union":[9,5,0,0],"reason":"Nested split with disjoint grandchildren."}
+  ]
+}

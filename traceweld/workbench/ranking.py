@@ -13,7 +13,8 @@ def vector(a: Analysis, p: Hypothesis) -> tuple[float, ...]:
         len(hits) / 6,
         min(x.excess[p.mechanism] for x in hits) / 300,
         sum(
-            max(v for v in [0.0, *(t for k, t in x.excess.items() if k != p.mechanism)]) < 100 for x in hits
+            max(v for v in [0.0, *(t for k, t in x.excess.items() if k != p.mechanism)]) < 100
+            for x in hits
         )
         / 6,
         float(bool(a.issues)),

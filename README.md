@@ -1,68 +1,103 @@
-# Traceweld 0.1.1
+# Traceweld 0.2.0 · local release candidate
 
-Explore 18 fictional checkout incidents on your own machine. Follow a request
-through a delay, inspect the receipts behind a finding and export a replay as JSON.
+Inspect a synthetic checkout incident or open an exported trace on your own
+machine. Follow recorded calls and timings to their source observations.
+Standard OTLP spans support description only. Checkout findings require a
+separate, complete B1 capture with receipts. Phase rules are the default.
+The experimental filter has no demonstrated diagnostic advantage.
 
-> Traceweld is an independently developed software engineering workbench for synthetic incident investigations. Reported diagnostic results come from synthetic engineering development fixtures with recurring templates. Independent scientific and diagnostic research qualification remains pending. The experimental lightweight ML filter showed no improvement in final diagnostic accuracy over the deterministic path in this comparison. The operational diagnostic worker is outside this release.
+## Install the workstation
 
-## Run the prebuilt workstation
-
-Tested on Apple silicon macOS with CPython 3.12 and uv. Download all nine
-individually uploaded assets from the v0.1.1 release into one empty directory.
-Skip GitHub's two automatic source archives. Compare the first command's output
-with the SHA-256 for SHA256SUMS on the project website before running any code.
-Stop on any mismatch. Substitute the verified 64-digit value for PIN.
+Keep all nine files from one verified delivery in a clean directory. Use
+CPython 3.12 and uv. Obtain the SHA-256 of SHA256SUMS separately from a
+trusted source. Substitute that digest for PIN below. Compare the first line
+before continuing, then stop on any failure. The checks establish integrity.
+They cannot authenticate the publisher.
 
 ```sh
 shasum -a 256 SHA256SUMS
 shasum -a 256 -c SHA256SUMS
-unzip traceweld-0.1.1-workbench.zip
+unzip traceweld-0.2.0-workbench.zip
 export UV_PROJECT_ENVIRONMENT="$PWD/.env-runtime"
-uv sync --project traceweld-0.1.1 --no-dev --frozen
-.env-runtime/bin/python -I -B launch.py PIN traceweld-0.1.1
+uv sync --project traceweld-0.2.0 --no-dev --frozen
+.env-runtime/bin/python -I -B launch.py PIN traceweld-0.2.0 --check
+.env-runtime/bin/python -I -B launch.py PIN traceweld-0.2.0
 ```
 
-The dependency installation needs package access or a populated cache. Use
-`--offline` with uv for a cached install. Keep the trusted interpreter and
-environment outside the extraction. Checksums check file integrity and do
-not authenticate a publisher. No API key, database or Node runtime is needed
-for the prebuilt app. Visit http://127.0.0.1:4172/ and stop with Control-C.
+Use --offline with uv when the cache is populated. Keep the environment
+outside the runtime. The launcher checks every installed file. Use -B for
+additional Python commands inside a verified runtime and write results
+elsewhere. Stop the server with Control-C.
 
-## Inspect a replay
+## First investigation
 
-1. Select **Parallel operations**. Follow each finding to distinct witnesses.
-   Compare elapsed time with the sum of spans that overlap.
-2. Compare **Two bursts** with **Later symptom**. Inspect the recovery interval
-   and check whether any symptoms remain unexplained.
-3. Open **Competing delays**. Inspect the alternatives that prevent attribution.
-   Export stores the active synthetic replay locally.
+Open [the evidence workstation](http://127.0.0.1:4172/evidence/).
+**Parallel operations** shows two findings. Choose **Journal barrier** in
+the inspector and follow a witness. Use **Table** for exact relative timings.
+Choose **Compare** to inspect the three proposers on the same snapshot.
+**Guided tour** also covers a broken stream and a locally timed trace.
 
-The simulator produces typed spans and receipts. Measurements and episode
-boundaries feed phase rules by default. The optional learned filter changes
-proposal selection. A deterministic software verifier checks repeated witnesses,
-continuity, blocking relationships and residual symptoms without relying on
-the ranker's score. This check cannot supply independent human judgment.
+Select **Open file** for a single uncompressed OTLP/HTTP JSON export or
+checkout-b1 capture up to 1 MiB, or a sanitized full bundle up to 4 MiB.
+The file is sent to the loopback Python process for validation. No external
+provider, database or credential is needed. Only use this on a trusted machine.
+Keep inputs and full packets private. A summary still contains timings and
+linkable references. Review it before sharing. Clear the local selection from
+the investigation list. A startup --bundle stays selected by the server until
+the process ends.
 
 ## Build from source
 
-Extract the source ZIP into a separate directory or use the release tag.
-From its root, use CPython 3.12, uv, Node 26.15.0 and pnpm 11.25.0.
-For populated caches, add `--offline` to both install commands.
+Use the source ZIP in a separate directory. Its root name matches the runtime
+archive. Use Python 3.12.16, uv 0.13.14, Node 26.15.0 and pnpm 11.25.0.
+These commands start in the unpacked source root.
 
 ```sh
 unset NEXT_PUBLIC_BASE_PATH OPENAI_API_KEY UV_PROJECT_ENVIRONMENT
-uv sync --no-dev --frozen
+uv sync --frozen
 export NEXT_TELEMETRY_DISABLED=1
 export TW_BUILD_REVISION="$(cat REVISION)"
-(cd apps/web && pnpm install --frozen-lockfile --ignore-scripts && pnpm build)
+(cd apps/web && pnpm install --frozen-lockfile --ignore-scripts && pnpm typecheck && pnpm build)
 .venv/bin/python -B -m traceweld.workbench
 ```
 
-REVISION is the web input identifier. It consists of the first 40 hex digits
-of SHA-256 over the sorted web input checksums, using UTF-8 lines of lowercase
-SHA-256, two spaces, repository-relative POSIX path and LF. Use the release tag
-for Git provenance. The web lock also covers tools shared with a larger console.
-The runtime archive serves only the investigation route and its dependencies.
+Add --offline to the two installs with populated caches. REVISION contains
+the first 40 hex digits of SHA-256 over the sorted web inputs listed in
+scripts/inputs.txt. Each UTF-8 line contains lowercase file SHA-256, two
+spaces, repository-relative POSIX path and LF. Recompute after a web change
+with `.venv/bin/python scripts/release.py --revision`. The lock covers
+development tools beyond the static route. Only the evidence app is built.
 
-See NOTES.md for scope, LICENSE for Apache-2.0 and NOTICE for exceptions.
-Keep the notices directory with each distribution.
+## CLI and evaluation
+
+Run without a server from the source root. Choose fresh destinations.
+
+```sh
+D=$(mktemp -d)
+tw() { .venv/bin/python -m traceweld.offline "$@"; }
+tw example instrumented --out "$D/sample.otlp.json"
+tw import "$D/sample.otlp.json" --origin instrumented-demo --out "$D/sample.bundle.json"
+tw inspect "$D/sample.bundle.json"
+tw replay "$D/sample.bundle.json"
+tw evaluate --out "$D/development.results.json"
+.venv/bin/python -m traceweld.workbench --bundle "$D/sample.bundle.json"
+```
+
+Read the [format and limitations](docs/engineering/phase-1.md), [development
+protocol](docs/engineering/evaluation-v1.md), [workstation and release
+guide](docs/engineering/phase-2.md), NOTES.md, LICENSE and NOTICE. Preserve
+the notices directory. This candidate has no publication or independent
+research qualification.
+
+## Final review
+
+Read the [original findings](docs/engineering/final.md) and the
+[corrective review](docs/engineering/corrective.md) together. The 0.2.0 files are for local review only. The current public
+download remains [v0.1.1](https://github.com/orivstelq/Traceweld/releases/tag/v0.1.1).
+
+From the reviewed source tree, run
+`bash scripts/final.sh "$NEW_DIRECTORY" "$V011_DELIVERY"` with populated
+caches, installed development tools and all three browsers. Each stage keeps
+its own output. The command exits nonzero while any gate fails. The separate
+public preview requires the checkout with website sources. See the final
+record for prerequisites, additional producer tests and measured limits.

@@ -1,4 +1,4 @@
-# Traceweld 0.2.0 · candidate release notes
+# Traceweld 0.2.0 · release notes
 
 Adds local OTLP timing and dependency inspection, explicit native B1 import,
 a strict sidecar bridge via CLI, reproducible masked bundles and a separate
@@ -8,7 +8,7 @@ The original 18 synthetic replays retain their payloads. The new import route
 accepts bounded files on loopback only. The operational worker
 and private study materials remain outside the distribution.
 
-Use this build for local engineering review. Interpretability and safety limits
+Use this build for local incident investigation. Interpretability and safety limits
 apply even when stream checks pass. No external validation, response-time
 study or superiority claim. Keep the previous version and runtime environment
 during rollout. The Phase 2 guide describes compatibility and rollback.
@@ -54,7 +54,7 @@ live provider, automatic remediation or production reliability claim.
 The source and workstation ZIPs have the same root name. Extract separately.
 See LICENSE, NOTICE and notices/ for distribution terms.
 
-## Final qualification addendum for the unpublished candidate
+## Qualification and compatibility
 
 Native and sidecar admission now require explicit loss counters, task join
 semantics and synchronous or asynchronous flags. A decimal clock that rounds
@@ -63,8 +63,10 @@ retain their schema. The browser cross-checks support sets, witness thresholds,
 trace offsets and shared provenance. Keyboard, reflow, contrast and installed
 restart checks cover the updated interface.
 
-The corrective candidate removes four absent owner citations from each of
+The release removes four absent owner citations from each of
 20 withheld simulator reports. The original challenge still misses one of
 four positives per mode. That incident lacks a second recovery observation
 on one path, so the separate evidence-based decision is to withhold.
 See docs/engineering/corrective.md for both baselines and their limits.
+
+See the [release record](docs/engineering/release-0.2.0.md) for the final pin, hosted runs, supported platforms and evaluation denominators.

@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
-<title>Traceweld · A checkout investigation</title>
+<title>Traceweld · Offline incident investigation</title>
+<meta name="description" content="Inspect local OTLP traces and verify checkout findings against observed evidence. Explore a prerecorded incident in your browser.">
+<link rel="canonical" href="https://traceweld.sidbajoji.dev/">
+<link rel="apple-touch-icon" href="brand/apple-touch-icon.png">
 <link rel="icon" href="brand/favicon.svg">
 <style>
 :root{--ink:#14233b;--muted:#52617a;--canvas:#f4f6fa;--paper:#fff;--line:#cdd6e6;--link:#1655b5;--mark:#076e65}
@@ -30,7 +33,7 @@ figcaption{font-weight:650}.row{display:grid;align-items:center;grid-template-co
 i{display:block;width:var(--w);height:10px;background:var(--link);border-radius:2px}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}article{min-width:0}
 .pair{align-items:start}.pair p{max-width:65ch}
-code{overflow-wrap:anywhere;font-size:.88em}
+code{overflow-wrap:anywhere;font-size:.88em}#install article>code{display:inline-block;max-width:100%;font-size:clamp(12px,1vw,13px);line-height:1.65;user-select:all}
 pre{white-space:pre-wrap;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:1rem}
 footer{font-size:14px}
 @media(max-width:780px){.hero,.pair,.steps{grid-template-columns:1fr;gap:24px}header nav{font-size:14px;gap:12px}figure{padding:14px}.row{gap:5px}}
@@ -38,34 +41,50 @@ footer{font-size:14px}
 <body><header><div class="brand"><img width="28" height="28" src="brand/favicon.svg" alt="">Traceweld</div>
 <nav><a href="#walk">Walkthrough</a><a href="#evidence">Evidence</a><a href="#install">Install</a><a href="https://github.com/orivstelq/Traceweld">Source</a></nav></header>
 <main>
-<section class="hero"><article><small>CHECKOUT / PRERECORDED · READ-ONLY</small>
+<section class="hero"><article><small>TRACEWELD 0.2.0 / OFFLINE WORKSTATION</small>
 <h1>Why did reserve take 322 ms?</h1>
-<p>The baseline was 28 ms. Follow a slow checkout through the inventory service and see which requests isolate the query and the journal barrier.</p>
+<p>Traceweld helps you investigate slow requests from exported traces on your own machine.</p>
+<p>In this recorded example the baseline was 28 ms. Follow a slow checkout through the inventory service and see which requests isolate the query and the journal barrier.</p>
 <a class="go" href="evidence/">Explore the investigation →</a>
-<p>Public synthetic examples. No uploads or live inference.</p></article>
+<p>Read-only synthetic demo. Install the workstation to open your own files locally.</p></article>
 <figure><figcaption>Inventory / reserve · ingress duration</figcaption>
 <p>@@WINDOW@@ s window · six slow requests</p>@@BARS@@
 <small>WITNESS REQUESTS</small><br>@@WITNESSES@@</figure></section>
-<section id="walk"><h2>90 seconds with the evidence</h2><div class="steps">
+<section id="walk"><span id="examples"></span><h2>90 seconds with the evidence</h2><div class="steps">
 <article><small>00 – 30 S</small><h3><a href="evidence/">Parallel operations</a></h3>Choose Journal barrier. Select both witness IDs and compare their timings with baseline records. Compare changes in proposal order.</article>
 <article><small>30 – 60 S</small><h3><a href="evidence/#gap">Producer gap</a></h3>Inspect the failed checks and missing stream sequence. A different proposer cannot restore evidence. Try the <a href="evidence/#conflict">counter mismatch</a> too.</article>
 <article><small>60 – 90 S</small><h3><a href="evidence/#trace">Trace observations</a></h3>Choose the catalog span. Check its parent and exact nanoseconds in Table. A timing record alone cannot establish a mechanism.</article></div></section>
 <section class="pair" id="evidence"><article><h2>What supports a finding?</h2>
 <p>Recorded request → counters and timers → matched baseline → episode → proposals → verification.</p>
 <p>Phase rules are the default. The verifier checks the original receipts, two distinct witness traces and competing phases. Any unresolved issue withholds the entire window. The learned filter is experimental.</p>
-<p>Local preview formats include one UTF-8 OTLP/HTTP JSON request up to 1 MiB and 1,024 spans, or a checkout-b1 capture up to 96 records. Reproducible local bundles have a 4 MiB ceiling. The stable download offers synthetic replays only.</p></article>
-<article><h2>Development evidence</h2>
-<p>Each mode matched 14 of 14 decisions in an exposed panel, including six positive windows and eight controls. On a separate development challenge every mode missed one of four positives and withheld on six of six controls. The missed incident had one recovery request on a path that required two. A separate review found that withholding was justified. The original miss still counts.</p>
-<p>Compare frozen snapshots across three modes, count whole episode sets and verify every support reference. Time warm imports separately from fresh CLI processes. The examples share authorship. They cannot establish generalization, faster incident response or a diagnostic advantage.</p>
-<p>Recording revision <code>@@REV@@</code></p></article></section>
-<section id="install" class="pair"><article><h2>Stable workstation · v0.1.1</h2>
-<p>Use CPython 3.12 and uv on Apple silicon macOS. Save all nine uploaded <a href="https://github.com/orivstelq/Traceweld/releases/tag/v0.1.1">release files</a> together. Skip GitHub’s generated archives. Verify SHA256SUMS independently before starting. Stop on a mismatch.</p>
-<code>@@PIN@@</code>
-<p>Keep your previous directory and environment intact. To roll back, stop the new process and restart the verified previous launcher in its own directory. <a href="https://github.com/orivstelq/Traceweld/blob/v0.1.1/README.md">Stable guide</a></p></article>
-<article><pre><code>shasum -a 256 SHA256SUMS
+<p>The installed workstation accepts one UTF-8 OTLP/HTTP JSON request up to 1 MiB and 1,024 spans, or a checkout-b1 capture up to 96 records. Reproducible local bundles have a 4 MiB ceiling. Ordinary spans describe timings and dependencies. Only receipt-backed captures can support a verified checkout finding.</p></article>
+<article id="study"><h2>Development evidence</h2>
+<p>Each mode matched 14/14 original decisions. A separate challenge scored 9/10 in each mode. Each mode detected 3/4 injected incidents, including 3/3 sufficiently observed positives, and correctly withheld findings on 6/6 controls.</p>
+<p>In one injected incident the journal path had only one recovery observation. Two are required. Scoring the same predictions for decisions justified by available evidence gave 10/10. The original miss remains recorded.</p>
+<p>These self-authored examples establish no independent diagnostic accuracy or ML advantage. <a href="https://github.com/orivstelq/Traceweld/blob/main/docs/engineering/corrective.md">Review the controls and scoring</a>.</p></article></section>
+<section class="pair"><article><h2>Measured locally</h2>
+<p>On a shared Apple M2 with 8 GiB RAM, median import time was 0.146 ms for a 588-byte OTLP request and 4.554 ms for a 22,075-byte checkout capture. The respective 95th percentiles were 0.178 and 5.232 ms.</p>
+<p>We alternated the previous and corrected builds over four blocks of 25 warm samples per operation. Fresh processes were measured separately. These timings describe small development examples under background load.</p>
+<a href="https://github.com/orivstelq/Traceweld/blob/main/docs/engineering/release-0.2.0.md">Method, native platforms and verification</a></article>
+<article><h2>Reproduce the investigation</h2>
+<p>In the installed workstation, choose Open file, select an OTLP JSON export, then inspect the waterfall or table. Export a bundle and reopen it to reproduce the same measurements. Keep your traces and bundles private.</p>
+<p>To reproduce the public examples, use the tagged <a href="https://github.com/orivstelq/Traceweld/tree/v0.2.0">source</a> and compare the 18 synthetic captures across all three proposal modes. The browser verifies the recording manifest before reading any example.</p>
+<small>WEB REVISION</small><br><code>@@REV@@</code></article></section>
+<section id="install" class="pair"><article><h2>Install Traceweld v0.2.0</h2>
+<p>Use CPython 3.12 and uv. Verified on Linux x86-64 and Apple silicon macOS. Windows and native Safari remain unverified. The prebuilt workstation needs no Node.js or API key.</p>
+<p>Save all nine uploaded <a href="https://github.com/orivstelq/Traceweld/releases/tag/v0.2.0">release files</a> in a new directory. Skip GitHub’s two generated archives. In that directory, run the checks shown here. Stop if any check fails.</p>
+<small>SHA-256 OF SHA256SUMS</small><br><code>@@PIN@@</code>
+<p>Keep your previous directory and environment. To roll back, stop the new process and restart the verified previous launcher in its own directory. <a href="https://github.com/orivstelq/Traceweld#install-the-workstation">Installation guide</a></p></article>
+<article><h2>Verify and launch</h2>
+<pre><code>(
+set -eu
+PIN=@@PIN@@
+echo "$PIN  SHA256SUMS" | shasum -a 256 -c -
 shasum -a 256 -c SHA256SUMS
-unzip traceweld-0.1.1-workbench.zip
+unzip traceweld-0.2.0-workbench.zip
 export UV_PROJECT_ENVIRONMENT="$PWD/.env-runtime"
-uv sync --project traceweld-0.1.1 --no-dev --frozen
-.env-runtime/bin/python -I -B launch.py PIN traceweld-0.1.1</code></pre>Replace PIN with the verified digest above. Open the local workstation at 127.0.0.1 on port 4172.</article></section>
-</main><footer>Traceweld · Local engineering preview · <a href="LICENSE.txt">License</a> · <a href="NOTICE.txt">Third-party notices</a></footer></body></html>
+uv sync --project traceweld-0.2.0 --no-dev --frozen
+.env-runtime/bin/python -I -B launch.py "$PIN" traceweld-0.2.0 --check
+.env-runtime/bin/python -I -B launch.py "$PIN" traceweld-0.2.0
+)</code></pre>Open the local workstation at 127.0.0.1 on port 4172. Press Control-C to stop it.</article></section>
+</main><footer>Traceweld · Offline incident investigation · <a href="LICENSE.txt">License</a> · <a href="NOTICE.txt">Third-party notices</a></footer></body></html>
